@@ -3,7 +3,7 @@ import { useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import type { AppDispatch, RootState } from '../store';
 import { login } from '../store/slices/authSlice';
-import { Navigate } from 'react-router-dom';
+import { Link, Navigate } from 'react-router-dom';
 
 export default function LoginPage() {
 	const [username, setUsername] = useState('');
@@ -22,6 +22,7 @@ export default function LoginPage() {
 					<TextField label="Password" type="password" value={password} onChange={(e) => setPassword(e.target.value)} fullWidth />
 					{error && <Alert severity="error">{error}</Alert>}
 					<Button variant="contained" disabled={status === 'loading'} onClick={() => dispatch(login({ username, password }))}>Login</Button>
+					<Typography variant="body2">No account? <Link to="/register">Register</Link></Typography>
 				</Stack>
 			</Box>
 		</Container>

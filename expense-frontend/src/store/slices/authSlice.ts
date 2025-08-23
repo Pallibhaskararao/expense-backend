@@ -17,6 +17,14 @@ export const login = createAsyncThunk(
 	}
 );
 
+export const register = createAsyncThunk(
+	'auth/register',
+	async (payload: { username: string; email: string; password: string; roleName: 'EMPLOYEE' | 'MANAGER' | 'ADMIN' }) => {
+		const { data } = await http.post('/auth/register', payload);
+		return data as { username: string };
+	}
+);
+
 export const fetchMe = createAsyncThunk('auth/me', async () => {
 	const { data } = await http.get('/auth/me');
 	return data as AuthUser;
@@ -51,7 +59,10 @@ const authSlice = createSlice({
 			})
 			.addCase(fetchMe.fulfilled, (state, action: PayloadAction<AuthUser>) => {
 				state.user = action.payload;
-			});
+			})
+			.addCase(register.pending, (state) => { state.status = 'loading'; })
+			.addCase(register.fulfilled, (state) => { state.status = 'succeeded'; })
+			.addCase(register.rejected, (state, action) => { state.status = 'failed'; state.error = action.error.message; });
 	},
 });
 

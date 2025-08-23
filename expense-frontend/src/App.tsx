@@ -3,6 +3,7 @@ import { store } from './store';
 import type { RootState } from './store';
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import LoginPage from './pages/LoginPage';
+import RegisterPage from './pages/RegisterPage';
 import DashboardPage from './pages/DashboardPage';
 import ExpensesPage from './pages/ExpensesPage';
 import ApprovalsPage from './pages/ApprovalsPage';
@@ -22,7 +23,6 @@ function Notifier() {
 		const s = getSocket();
 		s.on('expense:update', (m) => console.log('expense:update', m));
 		s.on('notification', (msg: { message: string; severity?: 'success' | 'info' | 'warning' | 'error' }) => {
-			// dispatch into toasts slice if needed
 			console.log('notification', msg);
 		});
 		return () => { s.off('expense:update'); s.off('notification'); };
@@ -40,6 +40,7 @@ export default function App() {
 			<BrowserRouter>
 				<Routes>
 					<Route path="/login" element={<LoginPage />} />
+					<Route path="/register" element={<RegisterPage />} />
 					<Route element={<ProtectedRoute />}>
 						<Route element={<AppLayout />}>
 							<Route index element={<DashboardPage />} />
